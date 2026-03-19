@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>LiveDeploy — My App</title>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --bg: #080c14;
+      --card: #0f1a28;
+      --border: #1e2d42;
+      --blue: #4f8ef7;
+      --green: #2ecc71;
+      --purple: #9b59b6;
+      --orange: #f39c12;
+      --text: #e2eaf4;
+      --muted: #7a9bb5;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Space Grotesk', sans-serif;
+      min-height: 100vh;
+      background-image:
+        radial-gradient(ellipse at 20% 20%, rgba(79,142,247,0.08) 0%, transparent 50%),
+        radial-gradient(ellipse at 80% 80%, rgba(46,204,113,0.06) 0%, transparent 50%);
+    }
+
+    /* Header */
+    header {
+      border-bottom: 1px solid var(--border);
+      padding: 16px 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      backdrop-filter: blur(10px);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(8,12,20,0.8);
+    }
+    .logo { font-size: 20px; font-weight: 700; color: var(--blue); display: flex; align-items: center; gap: 10px; }
+    .logo-dot { width: 8px; height: 8px; background: var(--green); border-radius: 50%; animation: blink 2s infinite; }
+    @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.3} }
+    .status-badge { background: rgba(46,204,113,0.1); border: 1px solid rgba(46,204,113,0.3); color: var(--green); padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: 600; display: flex; align-items: center; gap: 6px; }
+
+    /* Hero */
+    .hero {
+      text-align: center;
+      padding: 80px 40px 60px;
+    }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(79,142,247,0.1); border: 1px solid rgba(79,142,247,0.3);
+      color: var(--blue); padding: 6px 16px; border-radius: 20px;
+      font-size: 13px; font-weight: 600; margin-bottom: 24px;
+    }
+    h1 {
+      font-size: clamp(36px, 6vw, 64px);
+      font-weight: 700;
+      line-height: 1.15;
+      margin-bottom: 20px;
+      background: linear-gradient(135deg, #fff 0%, var(--blue) 50%, var(--green) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .hero-sub {
+      font-size: 18px;
+      color: var(--muted);
+      max-width: 500px;
+      margin: 0 auto 40px;
+      line-height: 1.6;
+    }
+    .hero-buttons { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+    .btn {
+      padding: 12px 24px; border-radius: 8px; font-size: 14px; font-weight: 600;
+      cursor: pointer; border: none; font-family: inherit; transition: all 0.2s;
+      display: inline-flex; align-items: center; gap: 8px;
+    }
+    .btn-primary { background: var(--blue); color: #fff; }
+    .btn-primary:hover { background: #6fa3f9; transform: translateY(-2px); }
+    .btn-ghost { background: transparent; color: var(--text); border: 1px solid var(--border); }
+    .btn-ghost:hover { background: var(--card); border-color: var(--blue); }
+
+    /* Stats */
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+      max-width: 900px;
+      margin: 0 auto 60px;
+      padding: 0 40px;
+    }
+    .stat-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      text-align: center;
+      transition: all 0.3s;
+    }
+    .stat-card:hover { border-color: var(--blue); transform: translateY(-4px); box-shadow: 0 8px 30px rgba(79,142,247,0.15); }
+    .stat-icon { font-size: 32px; margin-bottom: 10px; }
+    .stat-value { font-size: 28px; font-weight: 700; font-family: 'JetBrains Mono', monospace; color: var(--blue); }
+    .stat-label { font-size: 13px; color: var(--muted); margin-top: 4px; }
+
+    /* Live Data */
+    .live-section {
+      max-width: 900px;
+      margin: 0 auto 60px;
+      padding: 0 40px;
+    }
+    .section-title {
+      font-size: 22px; font-weight: 700; margin-bottom: 20px;
+      display: flex; align-items: center; gap: 10px;
+    }
+    .live-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .live-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+    }
+    .live-card h3 { font-size: 14px; color: var(--muted); margin-bottom: 12px; font-weight: 600; }
+    .live-value {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 16px;
+      color: var(--green);
+      background: rgba(46,204,113,0.05);
+      border: 1px solid rgba(46,204,113,0.15);
+      border-radius: 6px;
+      padding: 10px;
+    }
+
+    /* Features */
+    .features {
+      max-width: 900px;
+      margin: 0 auto 80px;
+      padding: 0 40px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 16px;
+    }
+    .feature {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+      transition: all 0.2s;
+    }
+    .feature:hover { border-color: var(--purple); box-shadow: 0 4px 20px rgba(155,89,182,0.1); }
+    .feature-icon { font-size: 28px; margin-bottom: 12px; }
+    .feature h3 { font-size: 16px; font-weight: 700; margin-bottom: 8px; }
+    .feature p { font-size: 13px; color: var(--muted); line-height: 1.6; }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      text-align: center;
+      padding: 24px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    /* Pulse */
+    .pulse { display: inline-block; width: 8px; height: 8px; background: var(--green); border-radius: 50%; animation: pulse 1.5s infinite; }
+    @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.5;transform:scale(0.7)} }
+
+    @media(max-width:600px) {
+      .live-grid { grid-template-columns: 1fr; }
+      header { padding: 14px 20px; }
+      .hero { padding: 50px 20px 40px; }
+      .stats, .live-section, .features { padding: 0 20px; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo">
+    ⚡ LiveDeploy App
+    <span class="logo-dot"></span>
+  </div>
+  <div class="status-badge">
+    <span class="pulse"></span>
+    Live & Running
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-badge">🚀 Deployed via LiveDeploy Pipeline System</div>
+  <h1>Your App is<br/>Live on the Internet!</h1>
+  <p class="hero-sub">Successfully deployed using the LiveDeploy CI/CD Pipeline. This is a real live website running on Render.</p>
+  <div class="hero-buttons">
+    <button class="btn btn-primary" onclick="loadLiveData()">🔄 Refresh Live Data</button>
+    <button class="btn btn-ghost" onclick="window.open('https://dashboard.render.com','_blank')">📊 View on Render</button>
+  </div>
+</section>
+
+<div class="stats">
+  <div class="stat-card">
+    <div class="stat-icon">⚡</div>
+    <div class="stat-value" id="uptime">--</div>
+    <div class="stat-label">Server Uptime</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-icon">💾</div>
+    <div class="stat-value" id="memory">--</div>
+    <div class="stat-label">Memory Used</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-icon">🟢</div>
+    <div class="stat-value">Node.js</div>
+    <div class="stat-label">Runtime</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-icon">🌐</div>
+    <div class="stat-value">Render</div>
+    <div class="stat-label">Hosted on</div>
+  </div>
+</div>
+
+<div class="live-section">
+  <div class="section-title">📡 Live Server Data</div>
+  <div class="live-grid">
+    <div class="live-card">
+      <h3>🕐 Current Server Time</h3>
+      <div class="live-value" id="server-time">Loading...</div>
+    </div>
+    <div class="live-card">
+      <h3>💬 Server Message</h3>
+      <div class="live-value" id="server-msg">Loading...</div>
+    </div>
+  </div>
+</div>
+
+<div class="features">
+  <div class="feature">
+    <div class="feature-icon">🤖</div>
+    <h3>AI Code Modifier</h3>
+    <p>Uses NLP to automatically detect intent and apply smart transformations to your code.</p>
+  </div>
+  <div class="feature">
+    <div class="feature-icon">🐳</div>
+    <h3>Docker Containers</h3>
+    <p>Fully containerized with Docker and Docker Compose for consistent deployments.</p>
+  </div>
+  <div class="feature">
+    <div class="feature-icon">⚡</div>
+    <h3>Auto CI/CD</h3>
+    <p>GitHub Actions workflow automatically builds, tests and deploys on every push.</p>
+  </div>
+</div>
+
+<footer>
+  Built with ❤️ using LiveDeploy Pipeline System &nbsp;|&nbsp; Powered by Node.js + Express &nbsp;|&nbsp; Hosted on Render
+</footer>
+
+<script>
+  async function loadLiveData() {
+    try {
+      const [timeRes, statsRes] = await Promise.all([
+        fetch('/api/time').then(r => r.json()),
+        fetch('/api/stats').then(r => r.json())
+      ]);
+      document.getElementById('server-time').textContent = timeRes.time;
+      document.getElementById('server-msg').textContent = timeRes.message;
+      document.getElementById('uptime').textContent = statsRes.uptime;
+      document.getElementById('memory').textContent = statsRes.memory;
+    } catch(e) {
+      document.getElementById('server-time').textContent = 'Error loading data';
+    }
+  }
+
+  // Load on start and refresh every 5 seconds
+  loadLiveData();
+  setInterval(loadLiveData, 5000);
+</script>
+
+</body>
+</html>
